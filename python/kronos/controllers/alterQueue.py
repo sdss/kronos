@@ -1,13 +1,15 @@
 # -*- coding: utf-8 -*-
 from quart import request, render_template, Blueprint
 
-from astropy.time import Time
 import numpy as np
 
-from sdssdb.peewee.sdss5db import opsdb
+from peewee import fn
 
 from kronos import wrapBlocking
 from kronos.scheduler import Queue
+from kronos.dbConvenience import safeInsertInQueue
+
+from sdssdb.peewee.sdss5db import opsdb
 
 from . import getTemplateDictBase
 
@@ -60,7 +62,14 @@ async def alterQueue():
         replace_pos = np.where([p == replace_field for p in pks])
         move_by = len(replace_pos[0])
 
-        if up:
+        if direction == 999:
+            query = opsdb.Queue.select(fn.min(opsdb.Queue.mjd_plan))
+            mjd = await wrapBlocking(query.scalar)
+            await wrapBlocking(opsdb.Queue.rm, field_pk)
+            designs = design_ids[to_move]
+            for d in designs:
+                await wrapBlocking(safeInsertInQueue, d, 1, mjd_plan=mjd)
+        elif up:
             n_moving = len(to_move[0])
             # +1 since we've successfully 0-indexed here but queue starts at 1
             upPos = [pos - move_by + 1 for pos in to_move[0]]
@@ -80,8 +89,6 @@ async def alterQueue():
 
     templateDict = getTemplateDictBase()
 
-    # startTime = Time(mjd_evening_twilight, format="mjd").datetime
-    # endTime = Time(mjd_morning_twilight, format="mjd").datetime
 
     queue = await wrapBlocking(Queue)
 
