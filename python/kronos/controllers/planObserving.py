@@ -7,7 +7,7 @@ from quart import request, render_template, Blueprint
 
 from astropy.time import Time
 
-from sdssdb.peewee.sdss5db import opsdb
+from sdssdb.peewee.sdss6db import opsdb
 
 from kronos import wrapBlocking, observatory
 from kronos.vizWindow import ApogeeViz

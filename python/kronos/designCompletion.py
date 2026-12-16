@@ -62,23 +62,12 @@ reqs = yaml.load(open(reqs_file), Loader=yaml.FullLoader)
 
 bright_time = checkCompletion(**reqs["bright_time"])
 
-# set epoch obscenely high so it fails if it's checked
-
-dark_plane = checkCompletion(**reqs["dark_plane"])
-
-dark_monit = checkCompletion(**reqs["dark_monit"])
+dark_trigger = checkCompletion(**reqs["dark_plane"])
 
 dark_rm = checkCompletion(**reqs["dark_rm"])
 
-# don't forget this one is scaled by N exp
-dark_faint = checkCompletion(**reqs["dark_faint"])
-
-dark_faint_amu = checkCompletion(**reqs["dark_faint_amu"])
 checker = {
     "bright_time": bright_time,
-    "dark_plane": dark_plane,
-    "dark_monit": dark_monit,
+    "dark_plane": dark_trigger,
     "dark_rm": dark_rm,
-    "dark_faint": dark_faint,
-    "dark_faint_amu": dark_faint_amu
 }

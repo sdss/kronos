@@ -196,4 +196,4 @@ if __name__ == "__main__":
 
     msgBody = queryDB() + "\n" + scrapeLog() + priFields()
 
-    sendEmail(msgBody, ["j.donor@tcu.edu"])
+    sendEmail(msgBody, ["j.donor@tcu.edu", "dwelly@mpe.mpg.de"])

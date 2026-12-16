@@ -2,8 +2,6 @@
 
 from quart import request, render_template, Blueprint
 
-from sdssdb.peewee.sdss5db import targetdb, opsdb
-
 from kronos import wrapBlocking
 from kronos.scheduler import Scheduler, offsetNow
 from kronos.dbConvenience import getCadences, fieldQuery, prioritizeField, disableField, resetField

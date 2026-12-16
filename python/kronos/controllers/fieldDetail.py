@@ -9,7 +9,7 @@ from peewee import DoesNotExist
 
 from quart import request, render_template, Blueprint
 
-from sdssdb.peewee.sdss5db import opsdb, targetdb
+from sdssdb.peewee.sdss6db import opsdb, targetdb
 
 from kronos import wrapBlocking
 from kronos.dbConvenience import getField, fieldIdToPks

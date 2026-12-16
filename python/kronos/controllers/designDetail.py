@@ -6,7 +6,7 @@ from quart import request, render_template, Blueprint
 import numpy as np
 from peewee import DoesNotExist
 
-from sdssdb.peewee.sdss5db import targetdb, opsdb
+from sdssdb.peewee.sdss6db import targetdb
 
 from kronos import wrapBlocking, rs_version
 from kronos.dbConvenience import getConfigurations, designDetails, safeInsertInQueue, safeAppendQueue

@@ -9,7 +9,7 @@ from kronos import wrapBlocking
 from kronos.scheduler import Queue
 from kronos.dbConvenience import safeInsertInQueue
 
-from sdssdb.peewee.sdss5db import opsdb
+from sdssdb.peewee.sdss6db import opsdb
 
 from . import getTemplateDictBase
 

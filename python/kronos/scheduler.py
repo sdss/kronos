@@ -10,7 +10,7 @@ import scipy.optimize as optimize
 from peewee import fn
 
 import roboscheduler.scheduler
-from sdssdb.peewee.sdss5db import opsdb, targetdb
+from sdssdb.peewee.sdss6db import opsdb, targetdb
 
 from kronos import rs_version, wrapBlocking
 from kronos.site import Site

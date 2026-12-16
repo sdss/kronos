@@ -6,7 +6,7 @@ import numpy as np
 from astropy.time import Time
 from peewee import fn, JOIN, DoesNotExist
 
-from sdssdb.peewee.sdss5db import opsdb, targetdb
+from sdssdb.peewee.sdss6db import opsdb, targetdb
 
 from kronos import rs_version, observatory  # , wrapBlocking
 from kronos.scheduler import design_time

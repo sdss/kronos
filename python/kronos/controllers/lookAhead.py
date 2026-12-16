@@ -6,8 +6,6 @@ from quart import request, render_template, Blueprint
 
 from astropy.time import Time
 
-from sdssdb.peewee.sdss5db import opsdb
-
 from kronos import wrapBlocking, observatory
 from kronos.vizWindow import ApogeeViz
 from kronos.scheduler import Scheduler, Design, Queue, offsetNow
